@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:alpine
+    container_name: fluxo_redis
+    ports:
+      - "6379:6379"
+    networks:
+      - fluxo_network
+    restart: always
+
+networks:
+  fluxo_network:
+    driver: bridge

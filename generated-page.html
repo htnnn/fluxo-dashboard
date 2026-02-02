@@ -1,0 +1,476 @@
+<html lang="pt-BR" class="scroll-smooth"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fluxo Automações | Elite Business Automation</title>
+    
+    <!-- Fonts: Space Grotesk for Headers, Inter for Body, JetBrains Mono for Technical Data -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Config for Custom Colors and Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        flux: {
+                            black: '#000000',
+                            orange: '#FF5C00',
+                            dark: '#0A0A0A',
+                            border: '#262626',
+                            text: '#A3A3A3',
+                            active: '#00FF88'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #1a1a1a 1px, transparent 1px), linear-gradient(to bottom, #1a1a1a 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Custom Utilities not needing Tailwind config clutter */
+        body {
+            background-color: #000000;
+            color: #ffffff;
+        }
+        .grid-bg {
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, #111 1px, transparent 1px),
+                              linear-gradient(to bottom, #111 1px, transparent 1px);
+        }
+        .glow-orange {
+            box-shadow: 0 0 20px rgba(255, 92, 0, 0.3);
+        }
+        .glow-text {
+            text-shadow: 0 0 10px rgba(255, 92, 0, 0.5);
+        }
+        /* Hide scrollbar for clean look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+        }
+    </style>
+<link id="all-fonts-link-font-geist" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist">.font-geist { font-family: 'Geist', sans-serif !important; }</style><link id="all-fonts-link-font-roboto" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-roboto">.font-roboto { font-family: 'Roboto', sans-serif !important; }</style><link id="all-fonts-link-font-montserrat" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-montserrat">.font-montserrat { font-family: 'Montserrat', sans-serif !important; }</style><link id="all-fonts-link-font-poppins" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-poppins">.font-poppins { font-family: 'Poppins', sans-serif !important; }</style><link id="all-fonts-link-font-playfair" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;900&amp;display=swap"><style id="all-fonts-style-font-playfair">.font-playfair { font-family: 'Playfair Display', serif !important; }</style><link id="all-fonts-link-font-instrument-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-instrument-serif">.font-instrument-serif { font-family: 'Instrument Serif', serif !important; }</style><link id="all-fonts-link-font-merriweather" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&amp;display=swap"><style id="all-fonts-style-font-merriweather">.font-merriweather { font-family: 'Merriweather', serif !important; }</style><link id="all-fonts-link-font-bricolage" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-bricolage">.font-bricolage { font-family: 'Bricolage Grotesque', sans-serif !important; }</style><link id="all-fonts-link-font-jakarta" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-jakarta">.font-jakarta { font-family: 'Plus Jakarta Sans', sans-serif !important; }</style><link id="all-fonts-link-font-manrope" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-manrope">.font-manrope { font-family: 'Manrope', sans-serif !important; }</style><link id="all-fonts-link-font-space-grotesk" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-space-grotesk">.font-space-grotesk { font-family: 'Space Grotesk', sans-serif !important; }</style><link id="all-fonts-link-font-work-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-work-sans">.font-work-sans { font-family: 'Work Sans', sans-serif !important; }</style><link id="all-fonts-link-font-pt-serif" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-pt-serif">.font-pt-serif { font-family: 'PT Serif', serif !important; }</style><link id="all-fonts-link-font-geist-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-geist-mono">.font-geist-mono { font-family: 'Geist Mono', monospace !important; }</style><link id="all-fonts-link-font-space-mono" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap"><style id="all-fonts-style-font-space-mono">.font-space-mono { font-family: 'Space Mono', monospace !important; }</style><link id="all-fonts-link-font-quicksand" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-quicksand">.font-quicksand { font-family: 'Quicksand', sans-serif !important; }</style><link id="all-fonts-link-font-nunito" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600;700;800&amp;display=swap"><style id="all-fonts-style-font-nunito">.font-nunito { font-family: 'Nunito', sans-serif !important; }</style><link id="all-fonts-link-font-newsreader" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..800&amp;display=swap"><style id="all-fonts-style-font-newsreader">.font-newsreader { font-family: 'Newsreader', serif !important; }</style><link id="all-fonts-link-font-google-sans-flex" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-google-sans-flex">.font-google-sans-flex { font-family: 'Google Sans Flex', sans-serif !important; }</style><link id="all-fonts-link-font-oswald" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-oswald">.font-oswald { font-family: 'Oswald', sans-serif !important; }</style><link id="all-fonts-link-font-dm-sans" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-dm-sans">.font-dm-sans { font-family: 'DM Sans', sans-serif !important; }</style><link id="all-fonts-link-font-cormorant" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&amp;display=swap"><style id="all-fonts-style-font-cormorant">.font-cormorant { font-family: 'Cormorant Garamond', serif !important; }</style></head>
+<body class="bg-flux-black font-sans antialiased selection:bg-flux-orange selection:text-white grid-bg relative overflow-x-hidden text-white">
+
+    <!-- Top Navigation / HUD -->
+    <nav class="fixed top-0 w-full z-50 border-b border-flux-border bg-flux-black/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <div class="w-2 h-8 bg-flux-orange glow-orange"></div>
+                <div class="">
+                    <span class="font-display font-semibold text-xl tracking-tight uppercase">Fluxo</span>
+                    <span class="text-flux-text block text-xs tracking-widest font-mono">AUTOMAÇÕES</span>
+                </div>
+            </div>
+
+            <div class="hidden md:flex text-flux-text text-sm tracking-widest font-mono gap-x-8 gap-y-8 items-center">
+                <a href="#services" class="hover:text-flux-orange transition-colors duration-300 hover:glow-text">[ SERVIÇOS ]</a>
+                <a href="#method" class="hover:text-flux-orange transition-colors duration-300 hover:glow-text">[ SOLUÇÕES ]</a>
+                <a href="#results" class="hover:text-flux-orange transition-colors duration-300 hover:glow-text">[ RESULTADOS
+  ]</a>
+            </div>
+
+            <button class="hidden md:flex group items-center gap-3 border border-flux-border px-6 py-2 hover:border-flux-orange transition-all duration-300 bg-flux-dark/50">
+                <span class="font-mono text-xs uppercase tracking-widest group-hover:text-flux-orange text-white">Área do Cliente</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="lock" aria-hidden="true" class="lucide lucide-lock w-4 h-4 text-flux-text group-hover:text-flux-orange transition-colors"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="lg:pt-52 lg:pb-32 border-flux-border overflow-hidden border-b pt-40 pr-6 pb-20 pl-6 relative">
+        <!-- Decor Elements -->
+        <div class="absolute top-40 right-10 opacity-20 hidden lg:block">
+            <div class="border border-flux-border p-4 w-64">
+                <div class="flex justify-between items-center mb-2 font-mono text-xs text-flux-orange">
+                    <span>SYS_STATUS</span>
+                    <span class="animate-pulse">ONLINE</span>
+                </div>
+                <div class="h-px w-full bg-flux-border mb-2"></div>
+                <div class="font-mono text-xs text-flux-text">
+                    <div class="flex justify-between mb-1"><span>UPTIME</span> <span>99.9%</span></div>
+                    <div class="flex justify-between"><span>LATENCY</span> <span>12ms</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="z-10 max-w-7xl mr-auto ml-auto relative">
+            <div class="text-flux-orange flex gap-2 text-sm tracking-widest font-mono mb-6 gap-x-2 gap-y-2 items-center">
+                <span class="w-2 h-2 rounded-full bg-flux-orange animate-pulse"></span>
+                // SEQUENCE INITIATED
+            </div>
+            
+            <h1 class="font-display text-5xl lg:text-7xl font-semibold uppercase leading-none tracking-tight mb-8">
+                Automação de <span class="text-transparent bg-clip-text bg-gradient-to-r to-neutral-500 from-white">Alto Impacto</span><br>
+                Para Negócios Digitais
+            </h1>
+            
+            <p class="text-lg max-w-2xl mb-12 font-light leading-relaxed text-neutral-400">
+                Salvamos vidas através da automação. Substitua o caos operacional por sistemas de precisão militar. 
+                Seja com serviços white-glove ou consultorias estratégicas para escala agressiva.
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-6">
+                <a href="#contact" class="group uppercase transition-all duration-300 glow-orange flex items-center justify-center gap-3 hover:bg-orange-600 text-sm tracking-widest font-mono bg-gradient-to-br from-orange-400 to-orange-600 pt-4 pr-8 pb-4 pl-8 relative">
+    <span class="">Agendar Consultoria Estratégica</span>
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-right" aria-hidden="true" class="lucide lucide-arrow-right w-4 h-4 group-hover:translate-x-1 transition-transform"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+</a>
+                
+                <a href="#cases" class="group px-8 py-4 border border-flux-border font-mono uppercase tracking-widest text-sm transition-all duration-300 backdrop-blur-sm flex items-center justify-center text-white hover:border-white bg-black/50">
+                    <span class="">Conhecer Nossos Casos</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof / Stats Ticker -->
+    <div class="border-b border-flux-border bg-flux-dark/50 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                
+                <!-- Stat 1 -->
+                <div class="flex items-center gap-6 group">
+                    <div class="w-16 h-16 border border-flux-border flex items-center justify-center group-hover:border-flux-orange transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="rocket" aria-hidden="true" class="lucide lucide-rocket w-8 h-8 group-hover:text-flux-orange transition-colors text-white"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path></svg>
+                    </div>
+                    <div class="">
+                        <div class="font-display text-4xl font-semibold tracking-tight">228<span class="text-flux-orange">+</span></div>
+                        <div class="font-mono text-sm text-neutral-500 uppercase tracking-widest mt-1">Lançamentos Automatizados</div>
+                    </div>
+                </div>
+
+                <!-- Stat 2 -->
+                <div class="flex items-center gap-6 group">
+                    <div class="w-16 h-16 border border-flux-border flex items-center justify-center group-hover:border-flux-orange transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="users" aria-hidden="true" class="lucide lucide-users w-8 h-8 group-hover:text-flux-orange transition-colors text-white"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><path d="M16 3.128a4 4 0 0 1 0 7.744"></path><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><circle cx="9" cy="7" r="4"></circle></svg>
+                    </div>
+                    <div class="">
+                        <div class="font-display text-4xl font-semibold tracking-tight">15<span class="text-flux-orange">+</span></div>
+                        <div class="font-mono text-sm text-neutral-500 uppercase tracking-widest mt-1">Programas de Mentoria</div>
+                    </div>
+                </div>
+
+                <!-- Stat 3 -->
+                <div class="flex items-center gap-6 group">
+                    <div class="w-16 h-16 border border-flux-border flex items-center justify-center group-hover:border-flux-orange transition-colors">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="shield-check" aria-hidden="true" class="lucide lucide-shield-check w-8 h-8 group-hover:text-flux-orange transition-colors text-white"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                    </div>
+                    <div class="">
+                        <div class="font-display text-4xl font-semibold tracking-tight">2019</div>
+                        <div class="font-mono text-sm text-neutral-500 uppercase tracking-widest mt-1">Operando em Stealth Mode</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Grid (Bento) -->
+    <section class="pt-24 pr-6 pb-24 pl-6 relative" id="services">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex border-flux-border border-b mb-16 pb-6 items-end justify-between">
+                <div class="">
+                    <h2 class="font-display text-3xl md:text-5xl font-semibold uppercase tracking-tight mb-2">Arquitetura de Soluções</h2>
+                    <p class="font-mono text-flux-orange text-sm tracking-widest">// MODULE_SELECTION</p>
+                </div>
+                <div class="hidden md:block text-flux-text text-xs font-mono text-right">
+                    SYSTEM READY<br>
+                    WAITING FOR INPUT...
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <!-- Card 1 -->
+                <div class="group relative p-8 border border-flux-border backdrop-blur hover:border-flux-orange/50 transition-all duration-300 bg-neutral-900/20 hover:bg-neutral-900/40">
+                    <div class="absolute top-0 right-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="arrow-up-right" aria-hidden="true" class="lucide lucide-arrow-up-right w-4 h-4 text-flux-orange"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg>
+                    </div>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="zap" aria-hidden="true" class="lucide lucide-zap w-8 h-8 mb-6 group-hover:text-flux-orange transition-colors text-white"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"></path></svg>
+                    <h3 class="font-display text-xl uppercase tracking-wide mb-3">Launch Automations</h3>
+                    <p class="text-lg font-light leading-snug text-neutral-400">Automação end-to-end para lançamentos digitais de 7 dígitos.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group relative p-8 border border-flux-border backdrop-blur hover:border-flux-orange/50 transition-all duration-300 bg-neutral-900/20 hover:bg-neutral-900/40">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="graduation-cap" aria-hidden="true" class="lucide lucide-graduation-cap w-8 h-8 mb-6 group-hover:text-flux-orange transition-colors text-white"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"></path><path d="M22 10v6"></path><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"></path></svg>
+                    <h3 class="font-display text-xl uppercase tracking-wide mb-3">Mentorship Systems</h3>
+                    <p class="text-lg font-light leading-snug text-neutral-400">CRM e engajamento automatizado para programas de mentoria.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group relative p-8 border border-flux-border backdrop-blur hover:border-flux-orange/50 transition-all duration-300 col-span-1 md:col-span-2 bg-neutral-900/20 hover:bg-neutral-900/40">
+                    <div class="flex flex-col h-full justify-between">
+                        <div>
+                            <div class="flex justify-between items-start">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="building-2" aria-hidden="true" class="lucide lucide-building-2 w-8 h-8 mb-6 group-hover:text-flux-orange transition-colors text-white"><path d="M10 12h4"></path><path d="M10 8h4"></path><path d="M14 21v-3a2 2 0 0 0-4 0v3"></path><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"></path><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"></path></svg>
+                                <span class="font-mono text-xs text-flux-active border border-flux-active/30 px-2 py-1 bg-flux-active/10 rounded-sm">ENTERPRISE</span>
+                            </div>
+                            <h3 class="font-display text-xl uppercase tracking-wide mb-3">B2B Automation</h3>
+                            <p class="text-lg font-light leading-snug max-w-md text-neutral-400">Integração profunda de workflows corporativos. Otimização de processos complexos para ganho de eficiência em larga escala.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group relative p-8 border border-flux-border backdrop-blur hover:border-flux-orange/50 transition-all duration-300 bg-neutral-900/20 hover:bg-neutral-900/40">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="store" aria-hidden="true" class="lucide lucide-store w-8 h-8 mb-6 group-hover:text-flux-orange transition-colors text-white"><path d="M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5"></path><path d="M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244"></path><path d="M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05"></path></svg>
+                    <h3 class="font-display text-xl uppercase tracking-wide mb-3">SMB Solutions</h3>
+                    <p class="text-lg font-light leading-snug text-neutral-400">Sistemas escaláveis para empresas em crescimento acelerado.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="group relative p-8 border border-flux-border backdrop-blur hover:border-flux-orange/50 transition-all duration-300 bg-neutral-900/20 hover:bg-neutral-900/40">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="bar-chart-3" aria-hidden="true" class="lucide lucide-bar-chart-3 w-8 h-8 mb-6 group-hover:text-flux-orange transition-colors text-white"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg>
+                    <h3 class="font-display text-xl uppercase tracking-wide mb-3">Paid Traffic Ops</h3>
+                    <p class="text-lg font-light leading-snug text-neutral-400">Gestão de dados de ads e automação de fluxo de leads.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="group relative p-8 border border-flux-border backdrop-blur hover:border-flux-orange/50 transition-all duration-300 bg-neutral-900/20 hover:bg-neutral-900/40">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="message-square" aria-hidden="true" class="lucide lucide-message-square w-8 h-8 mb-6 group-hover:text-flux-orange transition-colors text-white"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"></path></svg>
+                    <h3 class="font-display text-xl uppercase tracking-wide mb-3">WhatsApp Engine</h3>
+                    <p class="text-lg font-light leading-snug text-neutral-400">Mensageria de negócio e recuperação de vendas 24/7.</p>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="group relative p-8 border border-flux-border backdrop-blur hover:border-flux-orange/50 transition-all duration-300 col-span-1 md:col-span-2 lg:col-span-1 bg-neutral-900/20 hover:bg-neutral-900/40">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" data-lucide="webhook" aria-hidden="true" class="lucide lucide-webhook w-8 h-8 mb-6 group-hover:text-flux-orange transition-colors text-white"><path d="M18 16.98h-5.99c-1.1 0-1.95.94-2.48 1.9A4 4 0 0 1 2 17c.01-.7.2-1.4.57-2"></path><path d="m6 17 3.13-5.78c.53-.97.1-2.18-.5-3.1a4 4 0 1 1 6.89-4.06"></path><path d="m12 6 3.13 5.73C15.66 12.7 16.9 13 18 13a4 4 0 0 1 0 8"></path></svg>
+                    <h3 class="font-display text-xl uppercase tracking-wide mb-3">API Integration</h3>
+                    <p class="text-lg font-light leading-snug text-neutral-400">Conexão customizada entre ferramentas proprietárias.</p>
+                </div>
+            </div>
+            
+            <div class="mt-4 p-4 border border-flux-border border-dashed flex items-center justify-between text-neutral-500 font-mono text-sm">
+                <span>[ + ] E MAIS: DESENVOLVIMENTO DE SISTEMAS CUSTOMIZADOS</span>
+                <span class="hidden md:inline">SYSTEM_ID: FLX-2024</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="method" class="py-24 border-y border-flux-border bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-20 gap-6">
+                <div>
+                    <div class="font-mono text-flux-orange mb-2 tracking-widest text-sm">// EXECUTION_PROTOCOL</div>
+                    <h2 class="font-display text-4xl md:text-5xl font-semibold uppercase tracking-tight">Como Operamos</h2>
+                </div>
+                <div class="font-mono text-flux-text max-w-md text-lg leading-relaxed">
+                    Nossa metodologia elimina a adivinhação. Implementamos protocolos testados em centenas de cenários de alta pressão.
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                <!-- Connecting Line (Desktop) -->
+                <div class="hidden md:block absolute top-12 left-0 w-full h-px bg-flux-border -z-10"></div>
+
+                <!-- Step 1 -->
+                <div class="pt-4 pr-4 bg-black">
+                    <div class="w-16 h-16 border border-flux-border flex items-center justify-center font-display text-xl font-bold mb-8 shadow-[0_0_15px_rgba(0,0,0,1)] relative z-10 bg-black text-white">
+                        01
+                    </div>
+                    <h3 class="font-display text-2xl uppercase tracking-wide mb-4 text-white">Diagnóstico Técnico</h3>
+                    <p class="text-lg font-light leading-relaxed text-neutral-400">
+                        Mapeamento completo da infraestrutura atual. Identificação de gargalos, vazamentos de receita e oportunidades de automação imediata.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="pt-4 pr-4 bg-black">
+                    <div class="w-16 h-16 bg-flux-orange flex items-center justify-center font-display text-xl font-bold mb-8 glow-orange relative z-10 text-black">
+                        02
+                    </div>
+                    <h3 class="font-display text-2xl uppercase tracking-wide mb-4 text-white">Implementação</h3>
+                    <p class="text-lg font-light leading-relaxed text-neutral-400">
+                        Deploy rápido de sistemas. Configuração de APIs, webhooks e fluxos de dados. Testes de estresse para garantir estabilidade.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="pt-4 pr-4 bg-black">
+                    <div class="w-16 h-16 border border-flux-border flex items-center justify-center font-display text-xl font-bold mb-8 relative z-10 bg-black text-white">
+                        03
+                    </div>
+                    <h3 class="font-display text-2xl uppercase tracking-wide mb-4 text-white">Otimização Contínua</h3>
+                    <p class="text-lg font-light leading-relaxed text-neutral-400">
+                        Monitoramento de métricas em tempo real. Ajustes finos baseados em dados para maximizar conversão e eficiência operacional.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Proof Section -->
+    <section class="py-24 px-6 relative overflow-hidden">
+        <!-- Background Grid Effect specific to this section -->
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] -z-10 from-neutral-800/20 via-black to-black"></div>
+
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="font-display text-3xl md:text-5xl font-semibold uppercase tracking-tight mb-4">Integridade do Sistema</h2>
+                <p class="font-mono text-flux-text uppercase tracking-widest">Validado por líderes do mercado</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Testimonial 1 -->
+                <div class="border border-flux-border p-8 backdrop-blur relative bg-neutral-900/30">
+                    <div class="bg-gradient-to-r from-flux-orange to-transparent w-full h-1 absolute top-0 left-0"></div>
+                    <div class="flex gap-1 mb-6 gap-x-1 gap-y-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 text-flux-orange fill-flux-orange"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 text-flux-orange fill-flux-orange"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 text-flux-orange fill-flux-orange"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 text-flux-orange fill-flux-orange"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 text-flux-orange fill-flux-orange"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                    </div>
+                    <p class="font-display text-xl uppercase leading-relaxed mb-6">"A Fluxo transformou nosso caos de planilhas em uma máquina de vendas autônoma. O ROI foi imediato."</p>
+                    <div class="flex items-center gap-4 border-t border-flux-border pt-4">
+                        <div class="w-10 h-10 rounded-sm flex items-center justify-center bg-neutral-800">
+                            <span class="font-mono text-xs font-bold">CEO</span>
+                        </div>
+                        <div class="">
+                            <div class="font-mono text-sm uppercase text-white">Empresa de EdTech</div>
+                            <div class="font-mono text-xs text-flux-active">VERIFIED_CLIENT</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="border border-flux-border p-8 backdrop-blur relative bg-neutral-900/30">
+                    <div class="bg-gradient-to-r from-flux-orange to-transparent w-full h-1 absolute top-0 left-0"></div>
+                    <div class="flex gap-1 mb-6 gap-x-1 gap-y-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 text-flux-orange fill-flux-orange"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 text-flux-orange fill-flux-orange"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 text-flux-orange fill-flux-orange"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 text-flux-orange fill-flux-orange"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="star" aria-hidden="true" class="lucide lucide-star w-4 h-4 text-flux-orange fill-flux-orange"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg>
+                    </div>
+                    <p class="font-display text-xl uppercase leading-relaxed mb-6">"A capacidade técnica da equipe é de outro nível. Automatizaram processos que achávamos impossíveis."</p>
+                    <div class="flex items-center gap-4 border-t border-flux-border pt-4">
+                        <div class="w-10 h-10 rounded-sm flex items-center justify-center bg-neutral-800">
+                            <span class="font-mono text-xs font-bold">COO</span>
+                        </div>
+                        <div class="">
+                            <div class="font-mono text-sm uppercase text-white">Agência de Lançamentos</div>
+                            <div class="font-mono text-xs text-flux-active">VERIFIED_CLIENT</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section id="contact" class="py-24 px-6 border-t border-flux-border bg-neutral-900/10">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="inline-block border border-flux-active/30 bg-flux-active/5 px-3 py-1 mb-8 rounded-sm">
+                 <span class="font-mono text-flux-active text-xs tracking-widest animate-pulse">● AGENDA ABERTA PARA Q3</span>
+            </div>
+            
+            <h2 class="font-display text-5xl md:text-7xl font-semibold uppercase tracking-tight mb-8">
+                Pronto para escalar<br>com automação?
+            </h2>
+            
+            <p class="text-xl mb-12 font-light max-w-2xl mx-auto text-neutral-400">
+                Pare de perder tempo com tarefas repetitivas. Deixe a Fluxo construir a infraestrutura que seu negócio precisa para dominar o mercado.
+            </p>
+            
+            <div class="flex flex-col items-center gap-6">
+                <button class="w-full md:w-auto px-12 py-5 bg-flux-orange font-mono uppercase tracking-widest text-base transition-all duration-300 glow-orange flex items-center justify-center gap-3 text-white hover:bg-orange-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="calendar" aria-hidden="true" class="lucide lucide-calendar w-5 h-5"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>
+                    Agendar Diagnóstico Gratuito
+                </button>
+                
+                <div class="flex items-center gap-6 text-neutral-500 font-mono text-xs uppercase tracking-widest mt-4">
+                    <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check w-3 h-3 text-flux-orange"><path d="M20 6 9 17l-5-5"></path></svg> Confidencialidade</span>
+                    <span class="flex items-center gap-2"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="check" aria-hidden="true" class="lucide lucide-check w-3 h-3 text-flux-orange"><path d="M20 6 9 17l-5-5"></path></svg> Garantia de Entrega</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-flux-border pt-16 pb-8 px-6 bg-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+                <div class="col-span-1 md:col-span-2">
+                    <span class="font-display font-semibold text-2xl tracking-tight uppercase block mb-4">Fluxo Automações</span>
+                    <p class="text-neutral-500 font-mono text-sm max-w-sm mb-6">
+                        Infraestrutura digital de elite para negócios que não aceitam falhas.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 border border-flux-border flex items-center justify-center hover:border-flux-orange hover:text-flux-orange transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="instagram" aria-hidden="true" class="lucide lucide-instagram w-5 h-5"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 border border-flux-border flex items-center justify-center hover:border-flux-orange hover:text-flux-orange transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-lucide="linkedin" aria-hidden="true" class="lucide lucide-linkedin w-5 h-5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-mono uppercase tracking-widest text-xs mb-6 text-white">Sitemap</h4>
+                    <ul class="space-y-3 font-mono text-sm text-neutral-500">
+                        <li><a href="#" class="hover:text-flux-orange transition-colors">Home</a></li>
+                        <li><a href="#services" class="hover:text-flux-orange transition-colors">Serviços</a></li>
+                        <li><a href="#cases" class="hover:text-flux-orange transition-colors">Cases</a></li>
+                        <li><a href="#contact" class="hover:text-flux-orange transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-mono uppercase tracking-widest text-xs mb-6 text-white">Legal</h4>
+                    <ul class="space-y-3 font-mono text-sm text-neutral-500">
+                        <li><a href="#" class="hover:text-flux-orange transition-colors">Termos de Uso</a></li>
+                        <li><a href="#" class="hover:text-flux-orange transition-colors">Privacidade</a></li>
+                        <li><a href="#" class="hover:text-flux-orange transition-colors">SLA</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-flux-border pt-8 flex flex-col md:flex-row justify-between items-center font-mono text-xs uppercase tracking-wider text-neutral-600">
+                <div>© 2019-2024 Fluxo Automações. All Systems Nominal.</div>
+                <div class="mt-4 md:mt-0 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-flux-active"></span>
+                    Server Time: <span id="time">01:02:29 UTC</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Init Lucide Icons -->
+    <script>
+        lucide.createIcons();
+        
+        // Simple UTC Clock Script
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toISOString().split('T')[1].split('.')[0];
+            document.getElementById('time').textContent = timeString + " UTC";
+        }
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+
+</body></html>

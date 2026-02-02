@@ -1,0 +1,314 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// --- Multi-tenancy Models ---
+
+model Tenant {
+  id        String   @id @default(uuid())
+  name      String
+  planType  String   @default("FREE") // FREE, PRO, ENTERPRISE
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users   User[]
+  funnels Funnel[]
+  leads   Lead[]
+  
+  // Integrations
+  integrations Integration[]
+
+  // Pixel tracking
+  pixelConfigs PixelConfig[]
+
+  @@map("tenants")
+}
+
+enum Role {
+  ADMIN
+  MANAGER
+  VIEWER
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  // Linked to Supabase Auth User ID
+  supaAuthId String  @unique 
+  role      Role     @default(VIEWER)
+  
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+  
+  onboardingCompleted Boolean @default(false)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("users")
+}
+
+model Integration {
+  id        String   @id @default(uuid())
+  provider  String   // HOTMART, META_ADS, ACTIVE_CAMPAIGN
+  settings  Json     // Encrypted keys/tokens
+  isActive  Boolean  @default(true)
+  
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("integrations")
+}
+
+// --- Funnel & Analytics Models ---
+
+enum FunnelType {
+  LAUNCH
+  PERPETUAL
+  WEBINAR
+}
+
+model Funnel {
+  id        String     @id @default(uuid())
+  name      String
+  type      FunnelType
+  
+  tenantId  String
+  tenant    Tenant     @relation(fields: [tenantId], references: [id])
+
+  campaigns Campaign[]
+  leads     Lead[]
+  transactions Transaction[]
+
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  @@map("funnels")
+}
+
+model Campaign {
+  id        String   @id @default(uuid())
+  name      String
+  platform  String   // META_ADS, GOOGLE_ADS
+  externalId String? // ID on the platform
+  
+  funnelId  String
+  funnel    Funnel   @relation(fields: [funnelId], references: [id])
+  
+  adMetrics AdMetric[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("campaigns")
+}
+
+model AdMetric {
+  id          String   @id @default(uuid())
+  date        DateTime @db.Date
+  
+  spend       Decimal  @db.Decimal(10, 2)
+  impressions Int
+  clicks      Int
+  
+  campaignId  String
+  campaign    Campaign @relation(fields: [campaignId], references: [id])
+
+  createdAt   DateTime @default(now())
+
+  @@map("ad_metrics")
+}
+
+model Lead {
+  id        String   @id @default(uuid())
+  email     String
+  phone     String?
+  name      String?
+  
+  score     Float    @default(0)
+  status    String   @default("NEW") // NEW, ENGAGED, CUSTOMER
+  
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+  funnelId  String?
+  funnel    Funnel?  @relation(fields: [funnelId], references: [id])
+
+  events    Event[]
+  transactions Transaction[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([tenantId, email]) // Leads are unique per tenant
+  @@map("leads")
+}
+
+model Transaction {
+  id            String   @id @default(uuid())
+  externalId    String?  // Transaction ID from Hotmart/Stripe
+  amount        Decimal  @db.Decimal(10, 2)
+  currency      String   @default("BRL")
+  status        String   // APPROVED, REFUNDED, CHARGEBACK
+  paymentMethod String?
+  
+  processedAt   DateTime // When the sale happened
+
+  leadId        String?
+  lead          Lead?    @relation(fields: [leadId], references: [id])
+  
+  funnelId      String?
+  funnel        Funnel?  @relation(fields: [funnelId], references: [id])
+
+  tenantId      String
+  // Relation to tenant is implicit via Lead or Funnel, but good to have direct for easy query
+  // For strict integrity, we can verify via code or trigger
+  
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("transactions")
+}
+
+model Event {
+  id        String   @id @default(uuid())
+  type      String   // PAGE_VIEW, CHECKOUT_START, WEBINAR_JOIN
+  metadata  Json?
+
+  leadId    String
+  lead      Lead     @relation(fields: [leadId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@index([leadId])
+  @@map("events")
+}
+
+// --- Pixel Event Tracking (Sprint 2) ---
+
+model PixelEvent {
+  id            String   @id @default(uuid())
+  eventId       String   @unique // Client-generated UUID for deduplication
+  eventName     String   // PageView, Lead, Purchase, InitiateCheckout, etc.
+  eventTime     DateTime // When the event occurred on client
+  eventUrl      String?  // URL where event happened
+  referrerUrl   String?  // Referrer URL
+
+  // User identification
+  anonymousId   String   // Cookie-based ID (_fp_id)
+  sessionId     String?  // Session ID
+
+  // User data for matching
+  userEmail     String?  // Hashed or plain
+  userPhone     String?
+  userAgent     String?
+  ipAddress     String?  // Hashed for privacy
+
+  // Facebook tracking params
+  fbclid        String?  // Facebook Click ID
+  fbc           String?  // fb cookie
+  fbp           String?  // fb browser ID
+
+  // Custom event data
+  customData    Json?    // { value, currency, product_id, etc. }
+
+  // Processing status
+  status        String   @default("PENDING") // PENDING, PROCESSED, FAILED
+  processedAt   DateTime?
+  errorMessage  String?
+
+  // Relations
+  pixelId       String   // FP-XXXXXX
+  pixelConfig   PixelConfig @relation(fields: [pixelId], references: [pixelId])
+
+  // Optional link to identified lead
+  leadId        String?
+
+  createdAt     DateTime @default(now())
+
+  @@index([pixelId])
+  @@index([anonymousId])
+  @@index([sessionId])
+  @@index([eventName])
+  @@index([createdAt])
+  @@index([status])
+  @@map("pixel_events")
+}
+
+// Session tracking for pixel
+model PixelSession {
+  id            String   @id @default(uuid())
+  sessionId     String   @unique
+  anonymousId   String   // Cookie ID
+
+  // Session data
+  startedAt     DateTime @default(now())
+  lastActivityAt DateTime @default(now())
+  pageViews     Int      @default(1)
+
+  // First touch attribution
+  landingPage   String?
+  referrer      String?
+  utmSource     String?
+  utmMedium     String?
+  utmCampaign   String?
+  utmContent    String?
+  utmTerm       String?
+  fbclid        String?
+
+  // Device info
+  userAgent     String?
+  deviceType    String?  // desktop, mobile, tablet
+  browser       String?
+  os            String?
+
+  // Relations
+  pixelId       String
+  pixelConfig   PixelConfig @relation(fields: [pixelId], references: [pixelId])
+
+  createdAt     DateTime @default(now())
+
+  @@index([pixelId])
+  @@index([anonymousId])
+  @@index([startedAt])
+  @@map("pixel_sessions")
+}
+
+// --- Pixel Tracking Models ---
+
+model PixelConfig {
+  id          String    @id @default(uuid())
+  pixelId     String    @unique // Format: FP-XXXXXX
+  name        String    @default("Fluxo Pixel")
+
+  // Configuration stored as JSON for flexibility
+  settings    Json      @default("{}")
+  // Example: { "trackPageViews": true, "trackClicks": false, "allowedDomains": [], "sessionTimeout": 30 }
+
+  isActive    Boolean   @default(true)
+
+  // Installation tracking
+  installedAt DateTime?
+  lastSeenAt  DateTime?
+
+  tenantId    String
+  tenant      Tenant    @relation(fields: [tenantId], references: [id])
+
+  // Event tracking relations
+  events      PixelEvent[]
+  sessions    PixelSession[]
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([tenantId])
+  @@map("pixel_configs")
+}
